@@ -81,8 +81,42 @@ $ sudo apt-get upgrade
 $ sudo rpi-update
 ```
 
+A continuación se instalan las dependencias:
 
-Para la instalación de OpenCV, se siguió los pasos en [este artículo](https://www.deciphertechnic.com/install-opencv-python-on-raspberry-pi/)
+```bash
+$ sudo apt-get install build-essential cmake pkg-config
+$ sudo apt-get install libjpeg-dev libtiff5-dev libjasper-dev libpng12-dev
+$ sudo apt-get install libavcodec-dev libavformat-dev libswscale-dev libv4l-dev
+$ sudo apt-get install libxvidcore-dev libx264-dev
+$ sudo apt-get install libgtk2.0-dev libgtk-3-dev
+$ sudo apt-get install libatlas-base-dev gfortran
+```
+
+Se descarga el código fuente de OpenCV 3.4.1 y OpenCV-contrib:
+
+```bash
+$ wget -O opencv.zip https://github.com/Itseez/opencv/archive/3.4.1.zip
+$ wget -O opencv_contrib.zip https://github.com/Itseez/opencv_contrib/archive/3.4.1.zip
+$ unzip opencv.zip
+$ unzip opencv_contrib.zip
+```
+
+Se procede a compilar OpenCV:
+1
+```bash
+$ cd ~/opencv-3.4.1/
+$ mkdir build
+$ cd build
+$ cmake -D CMAKE_BUILD_TYPE=RELEASE \
+        -D CMAKE_INSTALL_PREFIX=/usr/local \
+        -D INSTALL_PYTHON_EXAMPLES=ON \
+        -D OPENCV_EXTRA_MODULES_PATH=~/opencv_contrib-3.4.1/modules \
+        -D ENABLE_PRECOMPILED_HEADERS=OFF \
+        -D BUILD_EXAMPLES=ON ..
+```
+
+
+Para la instalación de OpenCV, se siguió los pasos en [este artículo](https://www.deciphertechnic.com/install-opencv-python-on-raspberry-pi/).
 # Workflow con SSH
 
 ## Copiar archivos de una máquina a otra
