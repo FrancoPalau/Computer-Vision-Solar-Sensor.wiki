@@ -1,4 +1,5 @@
-Welcome to the Computer-Vision-Solar-Sensor wiki!
+# Entorno de desarrollo Python en Raspberry Pi
+- Instalación de Miniconda a través de instalador oficial
 
 # Workflow con SSH
 
