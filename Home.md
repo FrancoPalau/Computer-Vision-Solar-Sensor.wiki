@@ -15,10 +15,10 @@ $ sudo md5sum Miniconda3-latest-Linux-armv7l.sh
 Se ejecuta la instalación, aceptando la licencia y cambiando la ubicación de la instalación al path `/home/pi/miniconda3`:
 
 ```bash
-$ sudo /bin/bash Miniconda3-latest-Linux-armv7l.sh
+$ bash Miniconda3-latest-Linux-armv7l.sh
 ```
 
-Se nos ofrece agregar al PATH la ruta de instalación de miniconda en `/root/.bashrc`, respondemos que no, ya que no deseamos agregarlo en root, sino en el archivo `.bashrc` en nuestro home, esto abriendo `/home/pi/.bashrc` con un editor como **nano** o **vim**, y agregando al final la siguiente línea:
+Se nos ofrece agregar al PATH la ruta de instalación de miniconda en `/home/pi/.bashrc`, respondemos que si, o se puede hacer manualmente, esto abriendo `/home/pi/.bashrc` con un editor como **nano** o **vim**, y agregando al final la siguiente línea:
 
 ```bash
 export PATH=/home/pi/miniconda3/bin:$PATH
@@ -27,10 +27,31 @@ export PATH=/home/pi/miniconda3/bin:$PATH
 Para actualizar sin necesidad de reiniciar o loguearse nuevamente, se puede hacer un source de dicho archivo mediante el siguiente comando (desde el home):
 
 ```bash
-source .bashrc
+$ source .bashrc
 ```
 
-Luego de ejecutar este comando no debería figurar ningún error. Puede reiniciarse luego de la instalación, como una buena práctica.
+Luego de ejecutar este comando no debería figurar ningún error. Puede reiniciarse luego de la instalación, como una buena práctica. Para verificar que la instalación haya sido exitosa se puede ejecutar el siguiente comando:
+
+```bash
+$ conda --version
+```
+
+Donde debería entregar la versión de conda instalada.
+
+Por último actualizamos la versión instalada mediante el siguiente comando:
+
+```bash
+$ conda update conda
+```
+
+## Entorno virtual
+Para crear el *virtual environment*, y poder trabajar de forma organizada con python, se ejecuta el siguiente comando:
+
+```bash
+conda create -n venv python
+```
+
+Donde *venv* es el nombre que se le da al entorno, y python es el primer paquete dentro de dicho entorno.
 
 # Workflow con SSH
 
