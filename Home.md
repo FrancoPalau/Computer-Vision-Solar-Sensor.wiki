@@ -72,6 +72,17 @@ $ conda config --add channels rpi
 
 Una vez agregado, se puede instalar este tipo de paquetes. De surgir el mismo problema con algún otro paquete que se necesita instalar, una forma de proceder para resolverlo es buscar el canal adecuado y agregarlo con la misma instrucción.
 
+## Instalación de OpenCV
+Para OpenCV es necesario una instalación compilando el código fuente. Para esto, es una buena práctica siempre antes de instalar algún paquet hacer un update del sistema:
+
+```bash
+$ sudo apt-get update
+$ sudo apt-get upgrade
+$ sudo rpi-update
+```
+
+
+Para la instalación de OpenCV, se siguió los pasos en [este artículo](https://www.deciphertechnic.com/install-opencv-python-on-raspberry-pi/)
 # Workflow con SSH
 
 ## Copiar archivos de una máquina a otra
