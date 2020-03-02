@@ -51,7 +51,26 @@ Para crear el *virtual environment*, y poder trabajar de forma organizada con py
 conda create -n venv python
 ```
 
-Donde *venv* es el nombre que se le da al entorno, y python es el primer paquete dentro de dicho entorno.
+Donde *venv* es el nombre que se le da al entorno, y python es el primer paquete dentro de dicho entorno. Una vez creado el entorno, se puede avtivar con el siguiente comando:
+
+```bash
+$ source activate venv
+```
+
+## Instalación de paquetes
+A la hora de instalar paquetes, es muy probable que surja el problema de que no los encuentre. Esto sucede, por ejemplo, al intentar con el comando:
+
+```bash
+$ conda install numpy
+```
+
+El problema nuevamente es la arquitectura del procesador. Una solución a este problema es agregar el canal *rpi* en la configuración de conda. Esto mediante el siguiente comando:
+
+```bash
+$ conda config --add channels rpi
+```
+
+Una vez agregado, se puede instalar este tipo de paquetes. De surgir el mismo problema con algún otro paquete que se necesita instalar, una forma de proceder para resolverlo es buscar el canal adecuado y agregarlo con la misma instrucción.
 
 # Workflow con SSH
 
