@@ -132,3 +132,11 @@ Por ejemplo:
 ```sh
 scp /path/to/file pi@192.168.0.23:/home/pi/path/to/folder
 ```
+
+## Activación del entorno de trabajo en la aplicación
+
+Ejecutar la siguiente línea:
+
+```sh
+source activate venv
+```
