@@ -140,3 +140,5 @@ Ejecutar la siguiente línea:
 ```sh
 source activate venv
 ```
+
+# [Experiencia con Embedded Linux](https://github.com/FrancoPalau/Computer-Vision-Solar-Sensor/wiki/Pr%C3%A1ctica-de-Embedded-Linux)
