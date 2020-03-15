@@ -13,19 +13,19 @@ Se clona el repositorio de buildroot, y en la carpeta `buildroot` se switchea a 
 ```bash
 $ git clone git://git.buildroot.net/buildroot
 $ cd buildroot
-$ git checkout 2019.11.1
+~/buildroot$ git checkout 2019.11.1
 ```
 
 En la carpeta `configs` se encuentran todas las plataformas sobre las que se puede trabajar. 
 
 ```bash
-$ ls configs
+~/buildroot$ ls configs
 ```
 
 En nuestra aplicación, consiste en una Raspberry Pi 2 Model B (a modo de prueba en paralelo con todo el resto del desarrollo, luego se trabaja en una Raspberry Pi 3). Con la línea anterior podemos observar que se encuentra en la lista `raspberrypi2_defconfig`, por lo tanto:
 
 ```bash
-$ make raspberrypi2_defconfig
+~/buildroot$ make raspberrypi2_defconfig
 ```
 
 Al final de la construcción, se puede observar el siguiente mensaje:
@@ -39,5 +39,5 @@ Al final de la construcción, se puede observar el siguiente mensaje:
 Por último, para compilar:
 
 ```bash
-$ make
+~/buildroot$ make
 ```
